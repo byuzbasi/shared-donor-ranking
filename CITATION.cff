@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite these reproducibility materials and the associated manuscript when using this work. See LICENSE.md for the terms that apply to each file."
+type: dataset
+title: "Certified stability of pairwise attention-head rankings in Transformers — numerical evidence and reproducibility code"
+authors:
+  - family-names: "Yüzbaşı"
+    given-names: "Bahadır"
+version: "0.61"
+keywords:
+  - neural network verification
+  - activation patching
+  - transformers

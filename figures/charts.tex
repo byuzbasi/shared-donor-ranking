@@ -1,0 +1,192 @@
+% Work at approximately the final single-column width, in millimetres.
+\newcommand{\chartfont}{\sffamily\fontsize{8.2}{9.6}\selectfont}
+\newcommand{\charthead}{\rmfamily\bfseries\fontsize{11.1}{12}\selectfont}
+\newcommand{\smalltype}{\sffamily\fontsize{7.7}{9}\selectfont}
+\tikzset{plate/.style={x=1mm,y=1mm,every node/.style={font=\chartfont,inner sep=0pt,outer sep=0pt,text=ink}},
+ rule/.style={draw=pale,line width=.36pt},
+ base/.style={draw=slate,line width=.48pt},
+ stem/.style={draw=mid,line width=.55pt},
+ tick/.style={text=slate,font=\smalltype}}
+% One colour and one silhouette per head pair for comparisons across figures.
+\newcommand{\Pair}[1]{%
+ \ifcase#1\or\def\paircol{denim}\or\def\paircol{clay}\or\def\paircol{pine}\else\def\paircol{plum}\fi}
+\newcommand{\Mark}[4]{%
+ \begin{scope}[shift={({#2},{#3})},scale=#4]
+ \Pair{#1}
+ \tikzset{point/.style={fill=\paircol,draw=white,line width=.37pt,line join=round}}
+ \ifcase#1\or\path[point] (0,0) circle[radius=.85mm];
+ \or\path[point] (0,1.15)--(.995,-.575)--(-.995,-.575)--cycle;
+ \or\path[point] (-.75,-.75) rectangle (.75,.75);
+ \else\path[point] (0,1.08)--(.99,0)--(0,-1.08)--(-.99,0)--cycle;\fi
+ \end{scope}}
+\newcommand{\Key}[4]{%
+ \Mark{#1}{#2}{#3}{1.07}
+ \node[anchor=west] at ({#2+2},#3) {#4};}
+% A magnified view of the low-gain corner. No offsets or fitted lines.
+\newcommand{\DetailMark}[8]{%
+ \ifnum#1<4
+  \ifdim#7pt<3pt\ifdim#8pt<1.015pt
+    \Mark{#1}{21.5+9.3*#7}{16.2+15*(#8-1)/.015}{.78}
+  \fi\fi
+ \fi}
+\newcommand{\DetailView}{%
+ \fill[white] (12,12.1) rectangle (51,37.9);
+ \fill[wash] (12,12.1) rectangle (51,37.9);
+ \draw[slate,line width=.3pt] (14,12.1)--(14,9)--(19,4.2)--(19,1.63);
+ \node[anchor=west,font=\rmfamily\itshape\fontsize{8.6}{9.4}\selectfont] at (13.3,35) {Detail\enspace $0$--$3\%$ gain};
+ \foreach \k/\txt in {0/1.000,1/1.005,2/1.010,3/1.015}{
+  \draw[white,line width=.7pt] (21.5,{16.2+5*\k})--(49.4,{16.2+5*\k});
+  \node[anchor=east,text=slate,font=\sffamily\fontsize{6.9}{8}\selectfont] at (20.5,{16.2+5*\k}) {\txt};}
+ \foreach \k in {0,1,2,3}{
+  \draw[white,line width=.7pt] ({21.5+9.3*\k},16.2)--++(0,15);
+  \node[text=slate,font=\sffamily\fontsize{6.9}{8}\selectfont] at ({21.5+9.3*\k},13.85) {\k};}
+ \let\IntervalMark\DetailMark\PlotRadii}
+% A. Gain and gap. Preserve the separate linear scales and all observations.
+\newcommand{\GainMark}[8]{%
+ \ifnum#1=11
+  \Mark{11}{96+66*#7/1.2}{38*(#8-1)/1.8}{1.16}
+ \else
+  \Mark{#1}{11+66*#7/14}{38*(#8-1)/.35}{1.03}
+ \fi}
+\newcommand{\GainChart}{%
+ \begin{tikzpicture}[plate]
+ \node[anchor=west,font=\charthead] at (0,45) {GPT-2 Small};
+ \node[anchor=west,font=\charthead] at (85,45) {Olmicro};
+ \Key{1}{35}{45}{$(0,1)$}\Key{2}{50.5}{45}{$(0,2)$}\Key{3}{66}{45}{$(0,3)$}
+ \Key{11}{148.5}{45}{$(7,11)$}
+ \foreach \x in {0,85}{
+  \draw[base] (\x,41)--++(78,0);
+  \node[rotate=90,font=\chartfont] at ({\x+1.4},18.5) {Gap \enspace$U/L_J$};
+  \node at ({\x+44},-8.5) {Gain over $L_S$ (\%)};
+ }
+ \foreach \k/\label in {0/1.0,1/1.1,2/1.2,3/1.3}{
+   \node[tick,anchor=east] at (9.5,{38*\k/3.5}) {\label};
+   \draw[rule] (11,{38*\k/3.5})--++(66,0);}
+ \foreach \k/\label in {0/1.0,1/1.5,2/2.0,3/2.5}{
+   \node[tick,anchor=east] at (94.5,{38*\k/3.6}) {\label};
+   \draw[rule] (96,{38*\k/3.6})--++(66,0);}
+ \foreach \x in {0,2,...,14}{
+   \draw[base] ({11+66*\x/14},0)--++(0,-.98);
+   \node[tick] at ({11+66*\x/14},-3.45) {\x};}
+ \foreach \k/\label in {0/0,1/0.2,2/0.4,3/0.6,4/0.8,5/1.0,6/1.2}{
+   \draw[base] ({96+11*\k},0)--++(0,-.98);
+   \node[tick] at ({96+11*\k},-3.45) {\label};}
+ \foreach \x in {11,96}\draw[base] (\x,0)--++(66,0);
+ \fill[wash] (11,0) rectangle (25.14286,1.63);
+ \draw[ink,line width=.44pt] (11,1.63)--(25.14286,1.63)--(25.14286,0);
+ \let\IntervalMark\GainMark\PlotRadii
+ \DetailView
+ % Direct labels correspond to the four illustrative cases in Table 3.
+ \draw[clay,line width=.45pt] (59.5,34.4)--(62.4,34.4);
+ \node[anchor=west,text=clay,font=\chartfont\bfseries] at (63.3,34.4) {1481};
+ \draw[clay,line width=.45pt] (73.12,16.57)--(73.12,19.9)--(71.3,19.9);
+ \node[anchor=east,text=clay,font=\chartfont\bfseries] at (70.4,19.9) {8620};
+ \draw[plum,line width=.45pt] (152.5,35)--(148.5,35);
+ \node[anchor=east,text=plum,font=\chartfont\bfseries] at (147.55,35) {609};
+ \draw[plum,line width=.45pt] (97.1,2.15)--(98.7,5.6)--(100.3,5.6);
+ \node[anchor=west,text=plum,font=\chartfont\bfseries] at (101.1,5.6) {9456};
+ \end{tikzpicture}}
+% B. The four pairs share a single prompt index and a common normalized scale.
+% Each panel coordinate in panel.tex spans 40 source units on [0.30,1.00].
+\newcommand{\PanelPosition}[1]{%
+ \Pair{#1}%
+ \ifcase#1\or\def\dx{17}\or\def\dx{55}\or\def\dx{93}\else\def\dx{131}\fi}
+\newcommand{\IntervalAxes}[2]{%
+ \PanelPosition{#1}
+ \begin{scope}[shift={(\dx,0)}]
+ \Mark{#1}{7.3}{10.7}{1.03}
+ \node[anchor=west,text=\paircol,font=\chartfont\bfseries] at (9.4,10.7) {Heads #2};
+ \foreach \v/\x in {0.3/0,0.5/9.14286,0.7/18.28571,0.9/27.42857,1/32}
+   {\node[tick] at (\x,5.5) {\v};
+    \draw[stem] (\x,3.4)--(\x,2.35);}
+ \draw[base] (0,2.35)--(32,2.35);
+ \end{scope}}
+% Flags identify the archived changes at the two post hoc budgets.
+\newcommand{\BudgetFlag}[2]{%
+ \ifcsname cross#1x#2\endcsname
+  \node[text=\paircol,font=\chartfont\bfseries] at (16,1.44) {\textdagger};
+ \fi}
+\foreach \pair/\record in {1/2234,2/8802,2/8620,2/9168,2/5981,11/4737}
+ {\expandafter\gdef\csname cross\pair x\record\endcsname{1}}
+\newcommand{\IntervalMark}[8]{%
+ \PanelPosition{#1}
+ \begin{scope}[shift={(\dx,{2.35-8.25*(#2-.5)})}]
+ \ifnum#1=1
+   \node[anchor=east,tick] at (-13,0) {\ifnum#2<10 0\fi#2};
+   \node[anchor=east,font=\chartfont\bfseries] at (-3.3,0) {#3};
+ \fi
+ \ifcsname cross#1x#3\endcsname
+   \node[anchor=west,text=\paircol,font=\smalltype\bfseries] at (0,1.45) {#7\%};
+ \else
+   \node[anchor=west,text=\paircol,font=\smalltype] at (0,1.45) {#7\%};
+ \fi
+ \node[anchor=east,font=\smalltype] at (32,1.45) {#8$\times$};
+ \BudgetFlag{#1}{#3}
+ \draw[rule] (0,-1.45)--(32,-1.45);
+ \foreach \x in {0,9.14286,18.28571,27.42857,32}
+    \draw[pale,line width=.4pt] (\x,-1.84)--(\x,-1.06);
+ \draw[stem,line width=.8pt] ({.8*#6},-1.45)--(32,-1.45);
+ \draw[\paircol,line width=1.26pt] ({.8*#4},-1.45)--({.8*#6},-1.45);
+ \draw[slate,line width=.65pt] (32,-2.25)--(32,-.65);
+ \draw[ink,line width=.8pt] ({.8*#4},-1.45)--++(0,-1.2);
+ \draw[ink,line width=.8pt] ({.8*#5},-1.45)--++(0,1.2);
+ \fill[\paircol] ({.8*#6},-1.45) circle[radius=.59mm];
+ \end{scope}}
+\newcommand{\RadiiChart}{%
+ \begin{tikzpicture}[plate]
+ \draw[denim,line width=1.2pt] (0,24)--(5.2,24);
+ \draw[ink,line width=.95pt] (0,24)--(0,22.6);
+ \node[anchor=west] at (7,24) {Baseline $L_B/U$};
+ \draw[denim,line width=1.2pt] (34,24)--(39.2,24);
+ \draw[ink,line width=.95pt] (36.6,24)--(36.6,25.4);
+ \node[anchor=west] at (41,24) {Separate $L_S/U$};
+ \draw[denim,line width=1.2pt] (68,24)--(73.2,24);
+ \fill[denim] (73.2,24) circle[radius=.65mm];
+ \node[anchor=west] at (75,24) {Joint $L_J/U$};
+ \draw[stem,line width=.8pt] (99,24)--(104.2,24);
+ \draw[slate,line width=.65pt] (104.2,23.1)--(104.2,24.9);
+ \node[anchor=west] at (106,24) {Gap to 1};
+ \node[anchor=east] at (163,24) {\textbf{\textdagger}\enspace Newly certified};
+ \node[anchor=west,font=\charthead] at (17,17) {GPT-2 Small};
+ \node[anchor=west,font=\charthead] at (131,17) {Olmicro};
+ \draw[base] (17,14.5)--(125,14.5);
+ \draw[base] (131,14.5)--(163,14.5);
+ \node[anchor=east,tick] at (4,5.5) {No.};
+ \node[anchor=east,tick] at (13,5.5) {Item};
+ \draw[base] (0,2.35)--(13.7,2.35);
+ \IntervalAxes{1}{0 and 1}\IntervalAxes{2}{0 and 2}
+ \IntervalAxes{3}{0 and 3}\IntervalAxes{11}{7 and 11}
+ \foreach \n in {2,4,...,18}
+    \draw[rule] (0,{2.35-8.25*\n})--++(163,0);
+ \draw[base] (0,-162.65)--(163,-152.05);
+ \PlotRadii
+ \end{tikzpicture}}
+% C. Align panel positions across the two timing strips; no interpolation.
+\newcommand{\TimeMark}[3]{%
+ \ifnum#1=11
+   \Mark{11}{35+6.54*(#2-1)}{18*(#3-70)/30}{1.08}
+ \else
+   \Mark{#1}{35+6.54*(#2-1)+1.55*(#1-2)}{24+2.25*(#3-12)}{.95}
+ \fi}
+\newcommand{\TimingChart}{%
+ \begin{tikzpicture}[plate]
+ \foreach \slot in {1,...,20}{
+  \node[tick] at ({35+6.54*(\slot-1)},-3.4) {\slot};}
+ \foreach \group in {1,...,9}{
+  \draw[rule] ({31.73+13.08*\group},0)--++(0,18);
+  \draw[rule] ({31.73+13.08*\group},24)--++(0,18);}
+ \foreach \t in {12,14,16,18,20}{
+  \draw[rule] (31.73,{24+2.25*(\t-12)})--++(130.8,0);
+  \node[anchor=east,tick] at (30,{24+2.25*(\t-12)}) {\t\,s};}
+ \foreach \t in {70,80,90,100}{
+  \draw[rule] (31.73,{.6*(\t-70)})--++(130.8,0);
+  \node[anchor=east,tick] at (30,{.6*(\t-70)}) {\t\,s};}
+ \foreach \y in {0,24}\draw[base] (31.73,\y)--++(130.8,0);
+ \node[anchor=west,font=\charthead] at (0,40.75) {GPT-2 Small};
+ \Key{1}{1.2}{35.35}{$(0,1)$}\Key{2}{1.2}{30.95}{$(0,2)$}\Key{3}{1.2}{26.55}{$(0,3)$}
+ \node[anchor=west,font=\charthead] at (0,16.55) {Olmicro};
+ \Key{11}{1.2}{11.15}{$(7,11)$}
+ \node[anchor=west,font=\smalltype] at (0,-3.4) {Panel position};
+
+ \PlotTimes
+ \end{tikzpicture}}

@@ -1,0 +1,25 @@
+% Vector plates for the three figures. All measurements are read from panel.tex.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage[scaled=.96]{helvet}
+\pdfminorversion=7
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{172437}
+\definecolor{slate}{HTML}{48586A}
+\definecolor{pale}{HTML}{DCE1E5}
+\definecolor{mid}{HTML}{96A3AE}
+\definecolor{denim}{HTML}{17599B}
+\definecolor{clay}{HTML}{BD431F}
+\definecolor{pine}{HTML}{007368}
+\definecolor{plum}{HTML}{70437F}
+\definecolor{wash}{HTML}{EBF0F4}
+\input{charts}
+\input{panel}
+\begin{document}
+\GainChart
+\RadiiChart
+\TimingChart
+\end{document}

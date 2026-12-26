@@ -1,0 +1,3 @@
+model	capture_s	centres_s	pairs_s	total_s	cpu_s
+GPT-2	6.08	6.43	966.10	978.61	970.39
+Olmicro	28.97	81.43	1645.68	1756.08	1742.80

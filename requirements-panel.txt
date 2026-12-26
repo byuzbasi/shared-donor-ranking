@@ -1,0 +1,2 @@
+# Only for reserve.py. The results check uses the Python standard library.
+tokenizers==0.22.2

@@ -1,0 +1,3 @@
+model	screened	eligible	unresolved	selected	positive	negative
+GPT-2 Small	1320	1319	1	60	48	12
+Olmicro	2400	2400	0	20	20	0

@@ -1,0 +1,104 @@
+{
+  "allocation": {
+    "examples_seed": 2234822727,
+    "orders": [
+      "IO_S_S",
+      "S_IO_S"
+    ],
+    "quota_per_cell": 1,
+    "slots": 20,
+    "templates": 10,
+    "templates_seed": 1054603518
+  },
+  "architectures": {
+    "gpt2": {
+      "block": 11,
+      "centres": 66,
+      "control": "v0.32 separate",
+      "epsilon": "1e-5",
+      "final": "v0.32 joint",
+      "frame_dim": 128,
+      "heads": 12,
+      "model": "openai-community/gpt2",
+      "pairs": "ascending zero-based i<j; first three aligned in lexicographic order",
+      "precision": "binary64",
+      "reference_bits": 80,
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "seed": 3178331110,
+      "site": "attn.c_proj input",
+      "stages": [
+        "v0.32 baseline",
+        "v0.32 read",
+        "v0.32 separate",
+        "v0.32 joint2",
+        "v0.32 joint"
+      ],
+      "tokenizer_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "weights_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+      "width": 64
+    },
+    "olmicro": {
+      "block": 14,
+      "centres": 120,
+      "control": "v0.23 separate",
+      "epsilon": "1e-6",
+      "final": "v0.23 paired",
+      "frame_dim": 256,
+      "heads": 16,
+      "model": "allenai/olmicro-810m-base",
+      "pairs": "all zero-based i<j for centres, only (7,11) if aligned",
+      "precision": "FP32 states and BF16 weights",
+      "reference_bits": 57,
+      "revision": "20b0f7e2f60945e1c301a59587f093e934395854",
+      "seed": 0,
+      "site": "after gate at self_attn.o_proj input",
+      "stages": [
+        "v0.22 paired",
+        "v0.23 separate",
+        "v0.23 paired"
+      ],
+      "tokenizer_sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "weights_sha256": "1db8f46856b6d6caaea68e2b4b278c8118100cc98977ad6f70a0471a1ecd3b83",
+      "width": 128
+    }
+  },
+  "corpus": {
+    "history_n": 34,
+    "name": "mib-bench/ioi",
+    "revision": "e5f3468f3af4c0883be35cd3bced8c711c95d286",
+    "sha256": "2ee41861d725eee2b71da3846872d5e5ea29d9d8c9aa3a8954f8430584b2f243",
+    "size": 10000,
+    "split": "train",
+    "zero_based": true
+  },
+  "gelu_bounds": [
+    "23/20",
+    "4/5",
+    "4/5",
+    "8/5"
+  ],
+  "grid_bits": 128,
+  "restoration": "1/8",
+  "silu_proof": {
+    "series": 12,
+    "silu3": "1/3",
+    "silu4": "9/16",
+    "step": "1/64",
+    "until": 12
+  },
+  "tanh_bounds": [
+    "23/20",
+    "4/5",
+    "4/5",
+    "13/8"
+  ],
+  "tanh_proof": {
+    "coefficient": "44715/1000000",
+    "decimals": 24,
+    "end": 12,
+    "halvings": 10,
+    "max_bisections": 12,
+    "series": 12,
+    "start_step": "1/64"
+  }
+}

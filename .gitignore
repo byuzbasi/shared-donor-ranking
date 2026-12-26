@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+inputs/
+reproduced*/
+*.log
+*.aux
+*.synctex.gz
+*.safetensors
+*.pt
+*.npz
+*.docx
+.DS_Store

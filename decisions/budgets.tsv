@@ -1,0 +1,5 @@
+budget	model	N	baseline_safe	separate_safe	quadratic_joint_safe_GPT2	final_safe	verified_reversal	unresolved
+1/15	gpt2	60	37	40	40	40	20	0
+1/15	olmicro	20	18	18		19	1	0
+1/2	gpt2	60	0	0	5	5	53	2
+1/2	olmicro	20	0	0		0	15	5
