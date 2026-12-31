@@ -83,7 +83,7 @@ To reconstruct the original prompt selection, follow the [panel protocol](PROTOC
 
 ## Cite this work
 
-Bahadır Yüzbaşı. *Certified stability of pairwise attention-head rankings in Transformers*. Numerical evidence and reproducibility code, version **0.61**. [Citation metadata](CITATION.cff).
+Bahadır Yüzbaşı. *Certified stability of pairwise attention-head rankings in Transformers*. Numerical evidence and reproducibility code, version **0.70**. [Citation metadata](CITATION.cff).
 
 ## Licenses
 

@@ -1,7 +1,7 @@
 # Licensing
 
 *Certified stability of pairwise attention-head rankings in Transformers*  
-Research materials, version 0.61 · Bahadır Yüzbaşı
+Research materials, version 0.70 · Bahadır Yüzbaşı
 
 The applicable license depends on the file. Each license covers only rights that the contributor holds and is authorized to grant.
 
